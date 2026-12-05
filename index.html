@@ -10,7 +10,7 @@
 </style>
 </head>
 <body>
-<a-scene embedded vr-mode-ui="enabled:false" renderer="antialias:true;colorManagement:true;physicallyCorrectLights:true" shadow="type:pcfsoft" background="color:#9bb7c4">
+<a-scene embedded vr-mode-ui="enabled:false" renderer="antialias:true;colorManagement:true;physicallyCorrectLights:true;toneMapping:ACESFilmic;exposure:1.18" shadow="type:pcfsoft" background="color:#9bb7c4">
 <a-plane rotation="-90 0 0" width="14" height="14" color="#55504a"></a-plane>
 <a-plane rotation="-90 0 0" width="5" height="4" position="0 .01 -2" color="#c2ae92"></a-plane>
 <a-box position="0 2 -6" width="12" height="4" depth=".2" color="#e8d9c5"></a-box>
@@ -27,14 +27,14 @@
 <a-box class="ingredient" data-name="Queijo" position=".45 1.84 -2.5" width=".55" height=".05" depth=".55" color="#ffd34e"></a-box>
 <a-cylinder class="ingredient" data-name="Hambúrguer" position="1.3 1.84 -2.5" radius=".29" height=".12" color="#603323"></a-cylinder>
 <a-cylinder class="ingredient" data-name="Pão de cima" position="2.15 1.84 -2.5" radius=".34" height=".12" color="#e5aa58"></a-cylinder>
-<a-entity id="customer" position="0 0 -4.35">
+<a-entity id="customer" position="0 .08 -4.65" scale="1.16 1.16 1.16">
   <a-cylinder position="0 1.05 0" radius=".28" height=".75" color="#35627a"></a-cylinder>
   <a-sphere position="0 1.65 0" radius=".25" color="#d6a078"></a-sphere>
   <a-sphere position="-.09 1.7 .21" radius=".035" color="#202020"></a-sphere><a-sphere position=".09 1.7 .21" radius=".035" color="#202020"></a-sphere>
   <a-box position="0 2.25 0" width="1.8" height=".55" depth=".08" color="#fff4d8"></a-box>
   <a-text id="orderBubble" value="QUERO UM\nCHEESEBURGER!" align="center" color="#263238" width="2.8" position="0 2.18 .06"></a-text>
 </a-entity>
-<a-entity id="rig" position="0 0 2.2"><a-camera id="cam" position="0 2.30 0" rotation="-7 0 0" wasd-controls-enabled="false"><a-cursor raycaster="objects:.ingredient" fuse="false" color="#ffbd59" radius-inner=".012" radius-outer=".02"></a-cursor></a-camera></a-entity>
+<a-entity id="rig" position="0 0 2.2"><a-camera id="cam" position="0 2.72 0" rotation="-19 0 0" wasd-controls-enabled="false"><a-cursor raycaster="objects:.ingredient" fuse="false" color="#ffbd59" radius-inner=".012" radius-outer=".02"></a-cursor></a-camera></a-entity>
 <a-entity id="remoteHand" position=".32 1.95 1.05" scale="1.15 1.15 1.15">
 <a-box position="0 0 0" width=".19" height=".12" depth=".22" color="#d6a078"></a-box>
 <a-box position="0 -.025 .29" width=".17" height=".16" depth=".48" color="#35627a"></a-box>
@@ -44,7 +44,14 @@
 <a-box position=".073 .045 -.105" width=".035" height=".11" depth=".045" color="#d6a078"></a-box>
 <a-box position=".125 -.015 .005" width=".09" height=".045" depth=".07" rotation="0 0 35" color="#d6a078"></a-box>
 </a-entity>
-<a-entity light="type:ambient;intensity:1.0"></a-entity><a-entity light="type:directional;intensity:1.35;castShadow:true" position="-3 7 4"></a-entity>
+<a-entity light="type:ambient;intensity:1.15;color:#fff0dc"></a-entity>
+<a-entity light="type:directional;intensity:1.65;castShadow:true" position="-3 7 4"></a-entity>
+<a-entity light="type:point;intensity:0.55;distance:9;color:#ffbd70" position="0 3.5 -2.8"></a-entity>
+<a-box position="-3.35 1.78 -2.5" width=".08" height=".35" depth="1.25" color="#4b2b1c"></a-box>
+<a-box position="3.35 1.78 -2.5" width=".08" height=".35" depth="1.25" color="#4b2b1c"></a-box>
+<a-cylinder position="-2.8 1.73 -2.5" radius=".16" height=".12" color="#f0eee4"></a-cylinder>
+<a-cylinder position="-2.8 1.82 -2.5" radius=".12" height=".06" color="#b83d2d"></a-cylinder>
+<a-box position="2.85 1.76 -2.5" width=".32" height=".18" depth=".28" color="#d8b46a"></a-box>
 </a-scene>
 <div id="menu"><div class="panel"><h1>HAMBÚRGUER VR</h1><p>Bem-vindo à sua lanchonete! Prepare pedidos em primeira pessoa, explore a cozinha e monte hambúrgueres.</p><button class="btn wide" id="play">JOGAR</button><button class="btn wide alt" id="playvr">MODO VR</button><button class="btn wide alt" id="playnormal">MODO NORMAL</button><button class="btn wide alt" id="openpair">CONECTAR CONTROLE HAMBÚRGUER VR</button><button class="btn wide alt" id="settings">CONFIGURAÇÕES</button><button class="btn wide alt" id="exit">SAIR</button></div></div>
 <div id="hud"><div id="mission">MISSÃO 1<br>Monte o hambúrguer: Pão de baixo</div><div id="controls"><div id="pad"><i></i><button class="move" data-dir="f">▲</button><i></i><button class="move" data-dir="l">◀</button><button class="move" data-dir="b">▼</button><button class="move" data-dir="r">▶</button></div><div><button class="small" id="vr">ENTRAR VR</button> <button class="small" id="reset">REINICIAR</button></div></div></div><div id="toast"></div><div id="pairing"><div class="panel"><h1>CONEXÃO DO CONTROLE</h1><p>Abra o aplicativo CONTROLE HAMBÚRGUER VR no outro celular e informe o código e a chave abaixo.</p><p>CÓDIGO DO JOGO</p><div id="gamecode">GERANDO...</div><p>CHAVE DE SEGURANÇA</p><div id="gamekey">------</div><div id="pairStatus">INICIANDO CONEXÃO...</div><button class="btn wide" id="closepair">VOLTAR AO MENU</button></div></div>
