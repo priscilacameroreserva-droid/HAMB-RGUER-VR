@@ -34,14 +34,14 @@
   <a-box position="0 2.25 0" width="1.8" height=".55" depth=".08" color="#fff4d8"></a-box>
   <a-text id="orderBubble" value="QUERO UM\nCHEESEBURGER!" align="center" color="#263238" width="2.8" position="0 2.18 .06"></a-text>
 </a-entity>
-<a-entity id="rig" position="0 0 2.2"><a-camera id="cam" position="0 1.94 0" rotation="-7 0 0" wasd-controls-enabled="false"><a-cursor raycaster="objects:.ingredient" fuse="false" color="#ffbd59" radius-inner=".012" radius-outer=".02"></a-cursor></a-camera></a-entity>
-<a-entity id="remoteHand" position="0 1.58 1.05">
+<a-entity id="rig" position="0 0 2.2"><a-camera id="cam" position="0 2.10 0" rotation="-7 0 0" wasd-controls-enabled="false"><a-cursor raycaster="objects:.ingredient" fuse="false" color="#ffbd59" radius-inner=".012" radius-outer=".02"></a-cursor></a-camera></a-entity>
+<a-entity id="remoteHand" position=".32 1.72 1.05" scale="1.15 1.15 1.15">
 <a-box position="0 0 0" width=".19" height=".12" depth=".22" color="#d6a078"></a-box>
 <a-box position="-.073 .025 -.105" width=".035" height=".12" depth=".045" color="#d6a078"></a-box>
 <a-box position="-.025 .065 -.12" width=".035" height=".13" depth=".045" color="#d6a078"></a-box>
 <a-box position=".025 .065 -.12" width=".035" height=".13" depth=".045" color="#d6a078"></a-box>
 <a-box position=".073 .045 -.105" width=".035" height=".11" depth=".045" color="#d6a078"></a-box>
-<a-box position="-.125 -.015 .005" width=".09" height=".045" depth=".07" rotation="0 0 -35" color="#d6a078"></a-box>
+<a-box position=".125 -.015 .005" width=".09" height=".045" depth=".07" rotation="0 0 35" color="#d6a078"></a-box>
 </a-entity>
 <a-entity light="type:ambient;intensity:1.0"></a-entity><a-entity light="type:directional;intensity:1.35;castShadow:true" position="-3 7 4"></a-entity>
 </a-scene>
@@ -54,8 +54,8 @@ function remoteMotion(data){
  if(!handBase)handBase={a,b,gm};
  const da=((a-handBase.a+540)%360)-180,db=b-handBase.b,dg=gm-handBase.gm;
  const hand=document.querySelector('#remoteHand');
- hand.object3D.position.set(rig.object3D.position.x+Math.max(-.55,Math.min(.55,dg/65*.48)),1.58+Math.max(-.4,Math.min(.4,-db/65*.38)),rig.object3D.position.z-1.0);
- hand.object3D.rotation.set(THREE.MathUtils.degToRad(Math.max(-35,Math.min(35,-db))),THREE.MathUtils.degToRad(Math.max(-50,Math.min(50,da))),THREE.MathUtils.degToRad(Math.max(-45,Math.min(45,-dg))));
+ hand.object3D.position.set(rig.object3D.position.x+.32+Math.max(-.55,Math.min(.55,-dg/65*.48)),1.72+Math.max(-.4,Math.min(.4,db/65*.38)),rig.object3D.position.z-1.0);
+ hand.object3D.rotation.set(THREE.MathUtils.degToRad(Math.max(-35,Math.min(35,db))),THREE.MathUtils.degToRad(Math.max(-50,Math.min(50,da))),THREE.MathUtils.degToRad(Math.max(-45,Math.min(45,dg))));
 }
 function setRemoteTrigger(down){
  const hand=document.querySelector('#remoteHand');
