@@ -54,8 +54,8 @@ function remoteMotion(data){
  if(!handBase)handBase={a,b,gm};
  const da=((a-handBase.a+540)%360)-180,db=b-handBase.b,dg=gm-handBase.gm;
  const hand=document.querySelector('#remoteHand');
- hand.object3D.position.set(rig.object3D.position.x+.32+Math.max(-.55,Math.min(.55,-dg/65*.48)),1.72+Math.max(-.4,Math.min(.4,db/65*.38)),rig.object3D.position.z-1.0);
- hand.object3D.rotation.set(THREE.MathUtils.degToRad(Math.max(-35,Math.min(35,db))),THREE.MathUtils.degToRad(Math.max(-50,Math.min(50,da))),THREE.MathUtils.degToRad(Math.max(-45,Math.min(45,dg))));
+ hand.object3D.position.set(rig.object3D.position.x+.32+Math.max(-.95,Math.min(.95,dg*.022)),1.72+Math.max(-.85,Math.min(.85,db*.022)),rig.object3D.position.z-1.0);
+ hand.object3D.rotation.set(THREE.MathUtils.degToRad(Math.max(-55,Math.min(55,db*1.35))),THREE.MathUtils.degToRad(Math.max(-65,Math.min(65,da*1.3))),THREE.MathUtils.degToRad(Math.max(-60,Math.min(60,dg*1.35))));
 }
 function setRemoteTrigger(down){
  const hand=document.querySelector('#remoteHand');
